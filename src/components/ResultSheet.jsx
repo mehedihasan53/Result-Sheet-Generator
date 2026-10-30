@@ -143,6 +143,15 @@ const ResultSheet = forwardRef(function ResultSheet({ school, student, result, s
       </div>
 
       <div className="sheet-bottom">
+        <section className="merit-position" aria-labelledby="merit-position-title">
+          <h3 id="merit-position-title">মেধা স্থান</h3>
+          <div className="merit-position-options">
+            <div><span className="merit-checkbox" aria-hidden="true" />১ম স্থান <small>(1st)</small></div>
+            <div><span className="merit-checkbox" aria-hidden="true" />২য় স্থান <small>(2nd)</small></div>
+            <div><span className="merit-checkbox" aria-hidden="true" />৩য় স্থান <small>(3rd)</small></div>
+          </div>
+        </section>
+
         <section className="guidance-note">
           <h3>ফলাফল ও ইলম অর্জনে ইসলামী দিকনির্দেশনা</h3>
           <ul className="guidance-rows">

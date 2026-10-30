@@ -455,6 +455,54 @@ button:focus-visible {
   padding-top: 10px;
 }
 
+.merit-position {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 10px;
+  border: 1px solid #0b5345;
+  border-left: 3px solid #b8892b;
+  border-radius: 5px;
+  color: #16302a;
+}
+
+.merit-position h3 {
+  margin: 0;
+  color: #0b5345;
+  font-size: 13px;
+}
+
+.merit-position-options {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 24px;
+}
+
+.merit-position-options > div {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.merit-position-options small {
+  color: #5a6e68;
+  font-size: 10px;
+}
+
+.merit-checkbox {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 1.4px solid #31594e;
+  border-radius: 2px;
+  background: #fff;
+  flex: none;
+}
+
 .sheet-footer-message {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -550,6 +598,17 @@ button:focus-visible {
 
   .result-summary b {
     font-size: 15px;
+  }
+
+  .merit-position {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .merit-position-options {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
   }
 }
 
