@@ -36,7 +36,7 @@ export const EXAM_OPTIONS = [
 export const DEFAULT_SCHOOL = {
   name: 'আত্-তাইসির হিফজ মাদ্রাসা',
   address: 'কবিরপুর রোড, পাগলাবাজার, সিটি মার্কেট, আশুলিয়া, ঢাকা',
-  exam: EXAM_OPTIONS[0],
+  exam: 'বার্ষিক পরীক্ষা',
 };
 
 export const DEFAULT_STUDENT = {
