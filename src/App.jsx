@@ -6,7 +6,11 @@ import {
   DEFAULT_STUDENT,
   SUBJECTS_BY_CLASS,
 } from './data/madrasahData.js';
-import { calculateResult, parseMark } from './utils/calculations.js';
+import {
+  calculateResult,
+  migrateLegacyNurseryMarks,
+  parseMark,
+} from './utils/calculations.js';
 
 function waitForRender() {
   return new Promise((resolve) => window.setTimeout(resolve, 50));
@@ -67,7 +71,11 @@ export default function App() {
   }
 
   function handleStudentChange(update) {
-    setStudent(update);
+    const next = typeof update === 'function' ? update(student) : update;
+    setStudent(next);
+    if (next.className === 'নার্সারী') {
+      setMarks((currentMarks) => migrateLegacyNurseryMarks(currentMarks));
+    }
     setPdfBlob(null);
   }
 

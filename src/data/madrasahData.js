@@ -1,12 +1,14 @@
 const HADITH_AND_KALIMA = 'হাদিস ও কালেমা';
 const TARIKAYE_TALEEM = 'ত্বরিকায় তালিম';
-const NURSERY_COMBINED_SUBJECT = 'আরবী শিক্ষা ও আমপাড়া';
+export const NURSERY_COMBINED_SUBJECT = 'আরবী শিক্ষা ও আমপাড়া';
+export const NURSERY_KAIDA_SUBJECT = 'আমপাড়া / কায়দা';
+export const NURSERY_ARABIC_SUBJECT = 'আরবী শিক্ষা';
 const CLASS_ONE_COMBINED_SUBJECT = 'সাধারণ জ্ঞান ও ত্বরিকায় তালিম';
 const CLASS_TWO_COMBINED_SUBJECT = 'সাধারণ জ্ঞান ও তরীকায়ে তালিম';
 
 export const SUBJECTS_BY_CLASS = {
   'প্লে শ্রেণী': ['বাংলা', 'ইংরেজি', 'গণিত', 'আরবী', 'কায়দা', HADITH_AND_KALIMA, TARIKAYE_TALEEM],
-  নার্সারী: ['বাংলা', 'ইংরেজি', 'গণিত', NURSERY_COMBINED_SUBJECT, HADITH_AND_KALIMA, TARIKAYE_TALEEM],
+  নার্সারী: ['বাংলা', 'ইংরেজি', 'গণিত', NURSERY_KAIDA_SUBJECT, NURSERY_ARABIC_SUBJECT, HADITH_AND_KALIMA, TARIKAYE_TALEEM],
   '১ম শ্রেণী': ['বাংলা', 'ইংরেজি', 'গণিত', CLASS_ONE_COMBINED_SUBJECT, 'কুরআন', HADITH_AND_KALIMA],
   '২য় শ্রেণী': ['বাংলা', 'ইংরেজি', 'গণিত', CLASS_TWO_COMBINED_SUBJECT, 'কুরআন', HADITH_AND_KALIMA],
   '৩য় শ্রেণী': ['বাংলা', 'ইংরেজি', 'গণিত', 'সমাজ বিজ্ঞান', 'কুরআন ও সাধারণ জ্ঞান', HADITH_AND_KALIMA, TARIKAYE_TALEEM],

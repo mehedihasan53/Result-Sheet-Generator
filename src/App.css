@@ -415,6 +415,12 @@ button:focus-visible {
   background: #f6faf8;
 }
 
+.result-sheet.nursery-sheet .marks-table th,
+.result-sheet.nursery-sheet .marks-table td {
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+
 .result-sheet .failed {
   color: #b3261e !important;
   font-weight: 700;
@@ -422,7 +428,7 @@ button:focus-visible {
 
 .result-summary {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 8px;
   margin-top: 10px;
 }

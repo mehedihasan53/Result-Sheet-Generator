@@ -6,7 +6,12 @@ const ResultSheet = forwardRef(function ResultSheet({ school, student, result, s
   const display = (value) => value.trim() || '—';
 
   return (
-    <article className="result-sheet" id="result-sheet" ref={ref} style={style}>
+    <article
+      className={`result-sheet${student.className === 'নার্সারী' ? ' nursery-sheet' : ''}`}
+      id="result-sheet"
+      ref={ref}
+      style={style}
+    >
       <svg
         className="sheet-border-art"
         viewBox="0 0 210 297"
@@ -129,6 +134,10 @@ const ResultSheet = forwardRef(function ResultSheet({ school, student, result, s
         <div>
           <small>গড় নম্বর</small>
           <b>{formatBengaliNumber(result.averageMarks, 2)}</b>
+        </div>
+        <div>
+          <small>শতাংশ</small>
+          <b>{formatBengaliNumber(result.percentage, 2)}%</b>
         </div>
         <div>
           <small>জিপিএ</small>
