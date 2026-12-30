@@ -11,6 +11,8 @@ function Field({ id, label, className = '', children, ...props }) {
 }
 
 export default function ExamForm({
+  teacherName,
+  onTeacherChange,
   school,
   student,
   marks,
@@ -114,6 +116,15 @@ export default function ExamForm({
             label="শিক্ষাবর্ষ"
             value={student.year}
             onChange={(event) => updateStudent('year', event.target.value)}
+          />
+          <Field
+            id="teacher-name"
+            className="wide"
+            label="শ্রেণি শিক্ষকের নাম"
+            placeholder="শিক্ষকের পূর্ণ নাম (ঐচ্ছিক)"
+            autoComplete="off"
+            value={teacherName}
+            onChange={(event) => onTeacherChange(event.target.value)}
           />
         </div>
       </section>

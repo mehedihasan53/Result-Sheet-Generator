@@ -1,8 +1,43 @@
-import { forwardRef } from 'react';
+import { Fragment, forwardRef, useLayoutEffect, useRef } from 'react';
+import principalSignature from '../assets/principal-signature.svg';
 import { GRADING_SCALE } from '../data/madrasahData.js';
 import { formatBengaliNumber, toBengaliDigits } from '../utils/calculations.js';
 
-const ResultSheet = forwardRef(function ResultSheet({ school, student, result, style }, ref) {
+function TeacherSignature({ name }) {
+  const ref = useRef(null);
+  const lang = /[\u0980-\u09ff]/.test(name) ? 'bn' : 'en';
+
+  useLayoutEffect(() => {
+    const label = ref.current;
+    function fitName() {
+      if (ref.current !== label) return;
+      label.style.fontSize = '';
+      label.style.whiteSpace = 'nowrap';
+      const size = parseFloat(getComputedStyle(label).fontSize);
+      if (label.scrollWidth > label.clientWidth) {
+        const fitted = Math.floor(size * label.clientWidth / label.scrollWidth);
+        label.style.fontSize = Math.max(13, fitted) + 'px';
+      }
+      label.style.whiteSpace = '';
+    }
+
+    fitName();
+    document.fonts.ready.then(fitName);
+  }, [name, lang]);
+
+  return (
+    <span ref={ref} lang={lang}>
+      {name.split(/\s+/).map((word, index) => (
+        <Fragment key={index}>
+          {index > 0 && ' '}
+          <bdi>{word}</bdi>
+        </Fragment>
+      ))}
+    </span>
+  );
+}
+
+const ResultSheet = forwardRef(function ResultSheet({ school, student, teacherName, result, style }, ref) {
   const display = (value) => value.trim() || '—';
 
   return (
@@ -173,8 +208,14 @@ const ResultSheet = forwardRef(function ResultSheet({ school, student, result, s
 
         <footer className="signatures">
           <div>অভিভাবকের স্বাক্ষর</div>
-          <div>শ্রেণী শিক্ষকের স্বাক্ষর</div>
-          <div>মুহতামিম / অধ্যক্ষের স্বাক্ষর</div>
+          <div className="teacher-signature">
+            {teacherName && <TeacherSignature name={teacherName} />}
+            শ্রেণী শিক্ষকের স্বাক্ষর
+          </div>
+          <div className="principal-signature">
+            <img src={principalSignature} alt="হাফেজ মোঃ আব্বাস দেওয়ান" />
+            মুহতামিম / অধ্যক্ষের স্বাক্ষর
+          </div>
         </footer>
 
         <footer className="sheet-footer-message">

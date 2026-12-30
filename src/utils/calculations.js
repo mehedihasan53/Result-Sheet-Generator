@@ -1,4 +1,7 @@
 import {
+  CLASS_THREE_LEGACY_QURAN_SUBJECT,
+  CLASS_THREE_LEGACY_TARIKAYE_SUBJECT,
+  CLASS_THREE_TARIKAYE_AND_GENERAL_KNOWLEDGE,
   GRADING_SCALE,
   NURSERY_ARABIC_SUBJECT,
   NURSERY_COMBINED_SUBJECT,
@@ -43,13 +46,31 @@ export function migrateLegacyNurseryMarks(marksBySubject = {}) {
   };
 }
 
+export function migrateLegacyClassThreeMarks(marksBySubject = {}) {
+  const migratedMarks = { ...marksBySubject };
+  const legacyQuranMarks = marksBySubject[CLASS_THREE_LEGACY_QURAN_SUBJECT];
+  const legacyTarikayeMarks = marksBySubject[CLASS_THREE_LEGACY_TARIKAYE_SUBJECT];
+
+  if (legacyQuranMarks && !migratedMarks['কুরআন']) {
+    migratedMarks['কুরআন'] = legacyQuranMarks;
+  }
+  if (legacyTarikayeMarks && !migratedMarks[CLASS_THREE_TARIKAYE_AND_GENERAL_KNOWLEDGE]) {
+    migratedMarks[CLASS_THREE_TARIKAYE_AND_GENERAL_KNOWLEDGE] = legacyTarikayeMarks;
+  }
+
+  return migratedMarks;
+}
+
 export function calculateResult(subjects, marksBySubject) {
   const isNursery = subjects.length === 7
     && subjects.includes(NURSERY_KAIDA_SUBJECT)
     && subjects.includes(NURSERY_ARABIC_SUBJECT);
   const normalizedMarks = isNursery
     ? migrateLegacyNurseryMarks(marksBySubject)
-    : marksBySubject;
+    : subjects.includes('কুরআন')
+        && subjects.includes(CLASS_THREE_TARIKAYE_AND_GENERAL_KNOWLEDGE)
+      ? migrateLegacyClassThreeMarks(marksBySubject)
+      : marksBySubject;
 
   const rows = subjects.map((subject) => {
     const entered = normalizedMarks[subject] ?? {};

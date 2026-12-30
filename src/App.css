@@ -563,6 +563,50 @@ button:focus-visible {
   font-size: 12.5px;
 }
 
+.teacher-signature,
+.principal-signature {
+  position: relative;
+}
+
+.teacher-signature span {
+  position: absolute;
+  bottom: calc(100% + 5px);
+  left: 3%;
+  width: 94%;
+  color: #000;
+  font: 300 21px/1.3 'Atma', 'Kalpurush', 'Noto Serif Bengali', serif;
+  transform: rotate(-2deg) skewX(-13deg);
+  overflow-wrap: anywhere;
+}
+
+.teacher-signature span[lang="en"] {
+  bottom: calc(100% + 10px);
+  word-spacing: 0.12em;
+  font: 400 19px/1.5 'Homemade Apple', 'Pristina', 'Segoe Script', cursive;
+  transform: rotate(-2deg) skewX(-5deg);
+}
+
+.teacher-signature bdi {
+  display: inline-block;
+  max-width: 100%;
+  transform: rotate(-1deg);
+}
+
+.teacher-signature bdi:nth-child(3n + 2) {
+  transform: translateY(-0.05em) rotate(2deg) skewX(-4deg);
+}
+
+.teacher-signature bdi:nth-child(3n) {
+  transform: rotate(-2deg) skewX(3deg);
+}
+
+.principal-signature img {
+  position: absolute;
+  width: 88%;
+  left: 6%;
+  bottom: calc(100% + 5px);
+}
+
 .guidance-note {
   padding: 7px 9px;
   border: 1px solid #d5e0dc;

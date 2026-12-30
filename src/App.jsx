@@ -8,9 +8,24 @@ import {
 } from './data/madrasahData.js';
 import {
   calculateResult,
+  migrateLegacyClassThreeMarks,
   migrateLegacyNurseryMarks,
   parseMark,
 } from './utils/calculations.js';
+
+const teacherKey = (className) => `result-sheet:teacher:${className}`;
+
+function loadTeachers() {
+  const teachers = {};
+  try {
+    for (const className of Object.keys(SUBJECTS_BY_CLASS)) {
+      teachers[className] = localStorage.getItem(teacherKey(className)) ?? '';
+    }
+  } catch {
+    // The form still works in browsers that block local storage.
+  }
+  return teachers;
+}
 
 function waitForRender() {
   return new Promise((resolve) => window.setTimeout(resolve, 50));
@@ -19,6 +34,8 @@ function waitForRender() {
 export default function App() {
   const [school, setSchool] = useState(DEFAULT_SCHOOL);
   const [student, setStudent] = useState(DEFAULT_STUDENT);
+  const [teachers, setTeachers] = useState(loadTeachers);
+  const teacherName = teachers[student.className] ?? '';
   const [marks, setMarks] = useState({});
   const [result, setResult] = useState(null);
   const [message, setMessage] = useState({ text: '', isError: false });
@@ -65,6 +82,18 @@ export default function App() {
     setPdfBlob(null);
   }
 
+  function handleTeacherChange(name) {
+    const { className } = student;
+    setTeachers((current) => ({ ...current, [className]: name }));
+    setPdfBlob(null);
+    try {
+      if (name.trim()) localStorage.setItem(teacherKey(className), name.trim());
+      else localStorage.removeItem(teacherKey(className));
+    } catch {
+      setMessage({ text: 'এই ব্রাউজারে শিক্ষকের নাম সংরক্ষণ করা যায়নি।', isError: true });
+    }
+  }
+
   function handleSchoolChange(update) {
     setSchool(update);
     setPdfBlob(null);
@@ -75,6 +104,8 @@ export default function App() {
     setStudent(next);
     if (next.className === 'নার্সারী') {
       setMarks((currentMarks) => migrateLegacyNurseryMarks(currentMarks));
+    } else if (next.className === '৩য় শ্রেণী') {
+      setMarks((currentMarks) => migrateLegacyClassThreeMarks(currentMarks));
     }
     setPdfBlob(null);
   }
@@ -193,6 +224,8 @@ export default function App() {
 
       <div ref={formRef}>
         <ExamForm
+          teacherName={teacherName}
+          onTeacherChange={handleTeacherChange}
           school={school}
           student={student}
           marks={marks}
@@ -235,6 +268,7 @@ export default function App() {
           style={{ height: `${sheetHeight}px` }}
         >
           <ResultSheet
+            teacherName={teacherName.trim()}
             ref={sheetRef}
             school={school}
             student={student}
